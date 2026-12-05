@@ -1,7 +1,8 @@
-﻿using Application.Features.Stations.DTOs;
-using MediatR;
+﻿using Application.Abstractions.Contracts;
+using Application.Features.Stations.DTOs;
+using Shared.Results;
 
 namespace Application.Features.Stations.Queries
 {
-    public sealed record GetStationsQuery: IRequest<IReadOnlyList<StationDTO>>;
+    public sealed record GetStationsQuery: IQuery<Result<IReadOnlyList<StationDTO>>>;
 }

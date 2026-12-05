@@ -1,4 +1,4 @@
-using Application.Abstractions.Persistence;
+using Application.Abstractions.Contracts;
 using Application.Features.Stations.Queries;
 using Infraestructure.DbContexts;
 using Infraestructure.Persistence.Repositories;
@@ -9,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails(); //Esto hace que las excepciones no controladas, como una caída de la base de datos,
+                                      //también respondan con ProblemDetails (500) en lugar de una página de error
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
@@ -43,6 +45,12 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();//Esto hace que las excepciones no controladas, como una caída de la base de datos,
+                          //también respondan con ProblemDetails (500) en lugar de una página de error
+
+app.UseStatusCodePages();//Esto hace que las excepciones no controladas, como una caída de la base de datos,
+                         //también respondan con ProblemDetails (500) en lugar de una página de error
 
 app.UseHttpsRedirection();
 

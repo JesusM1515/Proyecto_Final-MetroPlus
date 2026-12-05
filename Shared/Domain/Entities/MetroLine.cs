@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Shared.Domain.Entities
+﻿namespace Shared.Domain.Entities
 {
     //Representa cada línea del metro como tal
     public sealed class MetroLine

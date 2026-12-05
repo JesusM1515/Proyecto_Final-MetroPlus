@@ -1,4 +1,5 @@
-﻿using Application.Features.Stations.DTOs;
+﻿using API.Extensions;
+using Application.Features.Stations.DTOs;
 using Application.Features.Stations.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -12,13 +13,11 @@ namespace API.EndPoints
         [HttpGet]
         [ProducesResponseType(typeof(IReadOnlyList<StationDTO>), StatusCodes.Status200OK)]
         public async Task<ActionResult<IReadOnlyList<StationDTO>>> GetStations(
-            CancellationToken cancellationToken)
+        CancellationToken cancellationToken)
         {
-            var stations = await sender.Send(
-                new GetStationsQuery(),
-                cancellationToken);
+            var result = await sender.Send(new GetStationsQuery(), cancellationToken);
 
-            return Ok(stations);
+            return result.ToActionResult(this);
         }
     }
 }

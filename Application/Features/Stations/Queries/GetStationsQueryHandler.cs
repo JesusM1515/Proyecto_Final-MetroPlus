@@ -1,16 +1,23 @@
-﻿using Application.Abstractions.Persistence;
+﻿using Application.Abstractions.Contracts;
 using Application.Features.Stations.DTOs;
-using MediatR;
+using Shared.Results;
 
 namespace Application.Features.Stations.Queries
 {
-    public sealed class GetStationsQueryHandler(IMetroReadRepository repository): IRequestHandler<GetStationsQuery, IReadOnlyList<StationDTO>>
+    public sealed class GetStationsQueryHandler : IQueryHandler<GetStationsQuery, Result<IReadOnlyList<StationDTO>>>
     {
-        public Task<IReadOnlyList<StationDTO>> Handle(
-            GetStationsQuery request,
-            CancellationToken cancellationToken)
+        private readonly IMetroReadRepository _Metrorepository;
+
+        public GetStationsQueryHandler(IMetroReadRepository Metrorepository)
         {
-            return repository.GetActiveStationsAsync(cancellationToken);
+            this._Metrorepository = Metrorepository;
         }
+
+        public async Task<Result<IReadOnlyList<StationDTO>>> Handle(GetStationsQuery query, CancellationToken cancellationToken = default)
+        {
+            var Stations = await _Metrorepository.GetActiveStationsAsync(cancellationToken);
+
+            return Result<IReadOnlyList<StationDTO>>.Success(Stations);
+        } 
     }
 }
